@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://dt5ud8uwveufc"]
+
+[ext_resource type="Script" uid="uid://gtyyna2847gw" path="res://audio/audio_controller.gd" id="1_e6jji"]
+[ext_resource type="AudioStream" uid="uid://clx4j8si3e43a" path="res://audio/bg.mp3" id="2_dr783"]
+
+[node name="AudioController" type="Node2D"]
+script = ExtResource("1_e6jji")
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_dr783")
+autoplay = true
+
+[node name="jump" type="AudioStreamPlayer" parent="."]
+
+[node name="EndLevel" type="AudioStreamPlayer" parent="."]

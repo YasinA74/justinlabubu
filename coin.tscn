@@ -1,0 +1,35 @@
+[gd_scene load_steps=5 format=3 uid="uid://18ybeg4gsnfc"]
+
+[ext_resource type="Script" uid="uid://b3m7umh2rs32h" path="res://scripts/coin.gd" id="1_0t63x"]
+[ext_resource type="Texture2D" uid="uid://b7yrflxo2pa8f" path="res://images/lacucu.png" id="2_v7riw"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pdq0q"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_v7riw")
+}],
+"loop": true,
+"name": &"spin",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_w14il"]
+radius = 440.0
+
+[node name="Coin" type="Node2D"]
+scale = Vector2(0.05, 0.05)
+script = ExtResource("1_0t63x")
+value = null
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_pdq0q")
+animation = &"spin"
+autoplay = "spin"
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_w14il")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
